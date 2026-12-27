@@ -1,1 +1,1 @@
-"""Gemini-powered lead scoring and reply drafting."""
+"""Anthropic Claude-powered lead scoring and reply drafting."""

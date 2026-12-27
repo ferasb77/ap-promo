@@ -53,7 +53,7 @@ async def run_scan(
     db: RadarDB | None = None,
     config: dict[str, Any] | None = None,
 ) -> dict[str, int]:
-    """Execute one full collection + Gemini evaluation + persistence cycle."""
+    """Execute one full collection + Anthropic evaluation + persistence cycle."""
     load_dotenv()
     cfg = config if config is not None else load_config()
     db_path = os.getenv("DB_PATH", "data/radar.db")
@@ -70,7 +70,7 @@ async def run_scan(
     product_cfg = cfg.get("product") or {}
 
     try:
-        # Fail fast if GEMINI_API_KEY is missing before hitting external APIs.
+        # Fail fast if ANTHROPIC_API_KEY is missing before hitting external APIs.
         evaluator = LeadEvaluator(product_config=product_cfg)
 
         reddit_task = fetch_reddit_leads(
@@ -117,7 +117,7 @@ async def run_scan(
                 result = await asyncio.to_thread(evaluator.evaluate, lead)
             except Exception as exc:  # noqa: BLE001
                 error_count += 1
-                logger.error("Gemini evaluation failed for %s: %s", lead["id"], exc)
+                logger.error("Anthropic evaluation failed for %s: %s", lead["id"], exc)
                 continue
 
             status = "pending" if result.intent_score >= min_intent_score else "ignored"

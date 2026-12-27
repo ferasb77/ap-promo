@@ -143,13 +143,13 @@ def main() -> None:
 
     st.title("📡 AutoPaginate Radar")
     st.caption(
-        "Human-in-the-loop Reddit & Hacker News outreach monitor powered by Gemini 2.5 Flash."
+        "Human-in-the-loop Reddit & Hacker News outreach monitor powered by Anthropic Claude."
     )
 
-    api_key = os.getenv("GEMINI_API_KEY", "").strip()
+    api_key = os.getenv("ANTHROPIC_API_KEY", "").strip()
     if not api_key:
         st.error(
-            "GEMINI_API_KEY is not set. Add your Gemini API key to `.env` (or container environment) "
+            "ANTHROPIC_API_KEY is not set. Add your Anthropic API key to `.env` (or container environment) "
             "before running scans. You can still review existing leads below."
         )
 
@@ -179,9 +179,9 @@ def main() -> None:
         st.divider()
         if st.button("Run Scan Now", type="primary", use_container_width=True):
             if not api_key:
-                st.error("Cannot run scan: GEMINI_API_KEY is missing.")
+                st.error("Cannot run scan: ANTHROPIC_API_KEY is missing.")
             else:
-                with st.spinner("Scanning Reddit RSS & Hacker News and evaluating with Gemini..."):
+                with st.spinner("Scanning Reddit RSS & Hacker News and evaluating with Claude..."):
                     try:
                         stats = asyncio.run(run_scan(db=db))
                         st.session_state["flash_message"] = (
