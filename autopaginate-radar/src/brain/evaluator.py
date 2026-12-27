@@ -11,7 +11,7 @@ from pydantic import BaseModel, Field
 
 logger = logging.getLogger(__name__)
 
-DEFAULT_MODEL_NAME = "claude-haiku-4-5"
+DEFAULT_MODEL_NAME = "claude-haiku-5-5"
 EVALUATION_TOOL_NAME = "record_evaluation"
 
 
@@ -109,8 +109,7 @@ Always return your evaluation by calling the `{EVALUATION_TOOL_NAME}` tool.
 
         response = self.client.messages.create(
             model=self.model,
-            max_tokens=512,
-            temperature=0.3,
+            max_tokens=1024,
             system=self._system_instruction,
             tools=[
                 {

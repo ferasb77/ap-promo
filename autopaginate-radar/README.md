@@ -2,7 +2,7 @@
 
 Containerized, human-in-the-loop outreach monitoring system for [AutoPaginate](https://ap.enablemygrowth.com).
 
-It polls public Reddit RSS feeds (no Reddit API keys required) and the Hacker News Algolia Search API for high-intent threads about web-to-PDF capture, multi-page archiving, web clipping, and full-page screenshots, scores each lead (1–10) with Anthropic Claude (`claude-haiku-4-5` by default) structured JSON output, drafts a concise non-salesy reply for leads scoring `>= 7`, persists everything in WAL-mode SQLite, and serves a Streamlit review dashboard.
+It polls public Reddit RSS feeds (no Reddit API keys required) and the Hacker News Algolia Search API for high-intent threads about web-to-PDF capture, multi-page archiving, web clipping, and full-page screenshots, scores each lead (1–10) with Anthropic Claude (`claude-haiku-5-5` by default) structured JSON output, drafts a concise non-salesy reply for leads scoring `>= 7`, persists everything in WAL-mode SQLite, and serves a Streamlit review dashboard.
 
 ## Architecture
 
@@ -23,7 +23,7 @@ It polls public Reddit RSS feeds (no Reddit API keys required) and the Hacker Ne
 
    ```env
    ANTHROPIC_API_KEY=your_anthropic_api_key_here
-   ANTHROPIC_MODEL=claude-haiku-4-5
+   ANTHROPIC_MODEL=claude-haiku-5-5
    POLL_INTERVAL_MINUTES=180
    MIN_INTENT_SCORE=7
    MAX_LEADS_PER_SCAN=25
