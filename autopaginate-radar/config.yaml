@@ -1,0 +1,48 @@
+product:
+  name: AutoPaginate
+  url: https://ap.enablemygrowth.com
+  store_url: https://chromewebstore.google.com/detail/autopaginate/aelphfappkhhegholojnkfmpgkehmkic
+  features:
+    - "Auto Pagination (multi-page articles/docs into one seamless file)"
+    - "Continuous Capture (infinite scroll & long pages)"
+    - "Local-first PII redaction before exporting"
+    - "Searchable PDF/image export with Link Archive and Reference Index"
+    - "One-time pricing / no subscriptions (free lifetime upgrades offer for early users)"
+
+max_age_days: 7
+
+exclude_keywords:
+  - "book pdf"
+  - "textbook"
+  - "libgen"
+  - "z-library"
+  - "hiring"
+  - "job"
+
+reddit:
+  subreddits:
+    - chrome_extensions
+    - productivity
+    - research
+    - OSINT
+    - DataHoarder
+    - paralegal
+    - GradSchool
+  keywords:
+    - "pdf"
+    - "save webpage"
+    - "web clipper"
+    - "full page"
+    - "screenshot"
+    - "archive"
+    - "multi-page"
+    - "print to pdf"
+    - "scrolling"
+
+hackernews:
+  queries:
+    - "save to pdf"
+    - "web clipper"
+    - "archive webpage"
+    - "full page screenshot"
+    - "chrome extension pdf"
