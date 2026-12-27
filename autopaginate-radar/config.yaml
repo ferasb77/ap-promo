@@ -38,6 +38,14 @@ reddit:
     - "multi-page"
     - "print to pdf"
     - "scrolling"
+  search_queries:
+    - '"save webpage" pdf'
+    - '"print to pdf" webpage'
+    - '"web clipper" extension'
+    - '"full page screenshot" extension'
+    - '"archive webpage" OR "save website" pdf'
+    - '"chrome extension" "save as pdf"'
+    - '"infinite scroll" pdf OR screenshot'
 
 hackernews:
   queries:

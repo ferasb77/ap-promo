@@ -78,6 +78,7 @@ async def run_scan(
             keywords=reddit_cfg.get("keywords") or [],
             exclude_keywords=exclude_keywords,
             max_age_days=max_age_days,
+            search_queries=reddit_cfg.get("search_queries") or [],
         )
         hn_task = fetch_hn_leads(
             queries=hn_cfg.get("queries") or [],
